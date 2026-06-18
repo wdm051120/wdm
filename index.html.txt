@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 响应式核心视口配置 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人作品集 | 前端作业</title>
+    <style>
+        /* ========== 全局样式重置 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", system-ui, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth; /* 平滑滚动 */
+        }
+        body {
+            background-color: #f8fafc;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 50px;
+            color: #2b6cb0;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #4299e1;
+            margin: 10px auto;
+        }
+
+        /* ========== 导航栏样式 ========== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            z-index: 999;
+        }
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2b6cb0;
+        }
+        .nav-list {
+            display: flex;
+            gap: 35px;
+        }
+        .nav-list li a {
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+        .nav-list li a:hover {
+            color: #4299e1;
+        }
+        /* 移动端汉堡菜单 */
+        .menu-btn {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+            color: #2b6cb0;
+        }
+
+        /* ========== 首页Banner个人简介 ========== */
+        #banner {
+            margin-top: 70px;
+            height: calc(100vh - 70px);
+            background: linear-gradient(135deg, #ebf8ff 0%, #f0fdf4 100%);
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+        .banner-content h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: #1a365d;
+        }
+        .banner-content p {
+            font-size: 18px;
+            color: #4a5568;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        .banner-btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: #4299e1;
+            color: white;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        .banner-btn:hover {
+            background: #2b6cb0;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(66, 153, 225, 0.3);
+        }
+
+        /* ========== 技能卡片区域 ========== */
+        #skills {
+            background: #ffffff;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .skill-card {
+            background: #f8fafc;
+            padding: 35px 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+        .skill-card h3 {
+            font-size: 20px;
+            margin: 15px 0 10px;
+            color: #2d3748;
+        }
+        .skill-card p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        /* ========== 项目展示区域 ========== */
+        #projects {
+            background: #f8fafc;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .project-img {
+            width: 100%;
+            height: 180px;
+            background: #cbd5e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            background: linear-gradient(135deg, #4299e1, #68d391);
+        }
+        .project-info {
+            padding: 22px;
+        }
+        .project-info h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+        .project-info p {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .project-link {
+            color: #4299e1;
+            font-weight: 500;
+        }
+
+        /* ========== 联系模块 ========== */
+        #contact {
+            background: #ffffff;
+        }
+        .contact-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #f8fafc;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .contact-item {
+            margin: 18px 0;
+            font-size: 16px;
+        }
+        .contact-item a {
+            color: #4299e1;
+        }
+
+        /* ========== 页脚 ========== */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 14px;
+        }
+
+        /* ========== 响应式适配：手机端 ========== */
+        @media screen and (max-width: 768px) {
+            .nav-list {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                display: none;
+            }
+            .nav-list.show {
+                display: flex;
+            }
+            .menu-btn {
+                display: block;
+            }
+            .banner-content h1 {
+                font-size: 30px;
+            }
+            section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container nav-wrap">
+            <a href="#banner" class="logo">MyPortfolio</a>
+            <!-- 移动端汉堡按钮 -->
+            <div class="menu-btn" id="menuBtn">☰</div>
+            <ul class="nav-list" id="navList">
+                <li><a href="#banner">首页</a></li>
+                <li><a href="#skills">专业技能</a></li>
+                <li><a href="#projects">项目作品</a></li>
+                <li><a href="#contact">联系我</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Banner个人简介区域 -->
+    <section id="banner">
+        <div class="container banner-content">
+            <h1>你好，我是前端开发学习者</h1>
+            <p>擅长静态页面开发、UI界面设计，会使用AI辅助页面视觉优化，热爱简约干净的网页设计风格，本网站为课程期末作业。</p>
+            <a href="#projects" class="banner-btn">查看我的作品</a>
+        </div>
+    </section>
+
+    <!-- 技能卡片区域 -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">专业技能</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>前端基础</h3>
+                    <p>HTML5 / CSS3 / 原生JavaScript</p>
+                </div>
+                <div class="skill-card">
+                    <h3>页面设计</h3>
+                    <p>简约UI设计、AI辅助视觉生成、响应式布局</p>
+                </div>
+                <div class="skill-card">
+                    <h3>代码部署</h3>
+                    <p>Gitee/Github Pages静态网站上线</p>
+                </div>
+                <div class="skill-card">
+                    <h3>工具使用</h3>
+                    <p>VSCode、AI绘图工具、浏览器调试</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目展示区域 -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">项目作品</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-img">个人主页项目</div>
+                    <div class="project-info">
+                        <h3>个人作品集网站</h3>
+                        <p>响应式单页网站，适配手机/电脑，使用平滑滚动、卡片hover动效，本次期末作业成品。</p>
+                        <a href="#" class="project-link">查看源码 →</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">静态商城页面</div>
+                    <div class="project-info">
+                        <h3>简约商品展示页</h3>
+                        <p>纯静态电商首页，商品网格布局，适配移动端，无框架原生代码实现。</p>
+                        <a href="#" class="project-link">查看源码 →</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">企业介绍页面</div>
+                    <div class="project-info">
+                        <h3>企业宣传单页</h3>
+                        <p>商务风官网模板，包含轮播、客户案例、联系表单模块，可直接修改复用。</p>
+                        <a href="#" class="project-link">查看源码 →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系模块 -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">联系我</h2>
+            <div class="contact-box">
+                <div class="contact-item">📧 邮箱：student@school.com</div>
+                <div class="contact-item">💻 Gitee仓库：<a href="https://gitee.com">https://gitee.com/你的账号</a></div>
+                <div class="contact-item">📝 用途：网页课程期末大作业展示</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            © 2026 个人作品集网站 | 网页开发课程作业
+        </div>
+    </footer>
+
+    <!-- 原生JS交互逻辑 -->
+    <script>
+        // 移动端汉堡菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const navList = document.getElementById('navList');
+        menuBtn.addEventListener('click', function() {
+            navList.classList.toggle('show');
+        })
+
+        // 点击导航链接后自动关闭移动端菜单
+        const navLinks = navList.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('show');
+            })
+        })
+
+        // 滚动监听：导航栏简易状态（可选拓展）
+        window.addEventListener('scroll', function(){
+            const header = document.querySelector('header');
+            if(window.scrollY > 50){
+                header.style.background = 'rgba(255,255,255,0.95)';
+            }else{
+                header.style.background = '#ffffff';
+            }
+        })
+    </script>
+</body>
+</html>
